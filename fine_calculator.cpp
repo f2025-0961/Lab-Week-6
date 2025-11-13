@@ -3,35 +3,49 @@ using namespace std;
 
 int main()
 {
-    int fine;
+    system("cls");
+    double fine;
     int day = 1;
-    int maxFine = 5;
     bool runLoop = true;
     int numberofBooks;
+    double totalFine = 0;
+    cout << "=====================================" << endl;
     cout << "Enter number of books returned late:" << endl;
+    cout << "=====================================" << endl;
     cin >> numberofBooks;
-
-    // calculate fine for one book
-    do
+    for (int x = 1; x <= numberofBooks; x++)
     {
-        if (day == 1)
+        double maxFine = 5;
+        int overDueDays;
+        cout << "\nEnter number of overdue days of " << x << " book:" << endl;
+        cin >> overDueDays;
+
+        if (overDueDays == 1)
         {
             fine = 5;
         }
+        else if (overDueDays == 0)
+        {
+            fine = 0;
+        }
         else
         {
-            fine = maxFine;
+
+            for (int y = 2; y <= overDueDays; y++)
+            {
+                maxFine = maxFine * 2;
+                fine = maxFine;
+            }
+        }
+        if (fine >= 1000)
+        {
+            cout << "Fine on this book exceeds the maximum limit $1000" << endl;
         }
 
-        cout << "Fine of 1 book for day " << day << " = " << fine << endl;
-        day++;
-        maxFine = 2 * maxFine;
-        if (maxFine >= 1000)
-        {
-            runLoop = false;
-        }
-    } while (runLoop);
-    double totalFine = fine * numberofBooks;
-    cout << "Total Fine of  " << numberofBooks << " books is: " << totalFine << endl;
+        cout << "\nFine for book" << x << " is:$" << fine << endl;
+        totalFine = totalFine + fine;
+    }
+
+    cout << "-----Total Fine of  " << numberofBooks << " books is: $" << totalFine << "-----" << endl;
     return 0;
 }
